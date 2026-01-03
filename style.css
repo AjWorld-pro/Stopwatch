@@ -1,0 +1,103 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ffecd2, #9ffcb6);
+}
+
+.stopwatch-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.stopwatch-box {
+    background: #ffffff;
+    width: 360px;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(32, 87, 51, 0.2);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+
+.stopwatch-box::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, #ffecd2, #fcb69f, #ffecd2);
+    animation: rotate 7s linear infinite;
+    z-index: 0;
+    opacity: 0.15;
+    transform-origin: center;
+    border-radius: 50%;
+}
+
+@keyframes rotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.stopwatch-box h1 {
+    color: #12d300;
+    margin-bottom: 25px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Time display */
+.time-display {
+    font-size: 2.5em;
+    font-weight: bold;
+    color: #3fd300;
+    background: #fff4e6;
+    padding: 15px 0;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    box-shadow: inset 0 0 10px rgba(0, 211, 46, 0.2);
+    position: relative;
+    z-index: 1;
+}
+
+/* Buttons */
+.buttons {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    z-index: 1;
+}
+
+.buttons button {
+    flex: 1;
+    margin: 0 5px;
+    padding: 10px 0;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    cursor: pointer;
+    color: white;
+    transition: 0.3s;
+}
+
+#startBtn { background: #27ae60; }
+#startBtn:hover { background: #2ecc71; }
+
+#stopBtn { background: #c0392b; }
+#stopBtn:hover { background: #f45d4c; }
+
+#resetBtn { background: #2980b9; }
+#resetBtn:hover { background: #78c3f4; }
